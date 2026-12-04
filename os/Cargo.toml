@@ -2,8 +2,5 @@
 name = "os"
 version = "0.1.0"
 edition = "2024"
-[target.riscv64gc-unknown-none-elf]
-rustflags = [
-    "-C", "link-arg=-Tsrc/linker.ld",
-]
+
 [dependencies]
