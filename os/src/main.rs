@@ -38,3 +38,14 @@ pub fn rust_main() -> ! {
     task::run_first_task();
     panic!("Unreachable in rust_main!");
 }
+// os/src/main.rs
+extern crate alloc;
+
+
+// os/src/main.rs
+#![feature(alloc_error_handler)]
+
+// os/src/main.rs
+mod mm;
+
+mm::init();
