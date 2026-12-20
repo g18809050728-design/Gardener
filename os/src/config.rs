@@ -17,19 +17,3 @@ pub const MEMORY_END: usize = 0x80800000;
 //os/src/config.rs
 pub const PAGE_SIZE: usize = 0x1000;
 pub const PAGE_SIZE_BITS: usize = 0xc;
-
-//os/src/mm/mod.rs
-
-mod address;
-mod frame_allocator;
-
-use address::{VPNRange, StepByOne};
-pub use address::{PhysAddr, VirtAddr, PhysPageNum, VirtPageNum};
-pub use frame_allocator::{FrameTracker, frame_alloc};
-
-pub fn init() {
-    heap_allocator::init_heap();
-    heap_allocator::heap_test();
-    frame_allocator::init_frame_allocator();
-    frame_allocator::frame_allocator_test();
-}
